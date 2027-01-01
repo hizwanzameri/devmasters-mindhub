@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- User Management & Risk Detection module -->
+
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <div class="layout dashboard"
+            th:classappend="${newRequest != null or consentRequest != null or consentResult != null} ? 'blurred'">
+            <nav th:replace="~{fragments :: studentSidebar('')}"></nav>
+
+            <main>
+                <p class="dashboard-welcome">Welcome To
+                    <span class="logo">MindHub
+                        <img th:src="@{/images/utm-logo.png}" width="122" height="40" alt="Universiti Teknologi Malaysia">
+                    </span>
+                </p>
+                <img class="dashboard-picture" th:src="@{/images/graduation.png}" width="331" height="331" alt="">
+                <h1 class="guest-title">Explore Our Mental Health Focus Resources</h1>
+
+                <div class="dashboard-cards">
+                    <div class="reminder">
+                        <h2>Take a Mental Health Assessment</h2>
+                        <p>Spend a moment to finish the assessment. Receive insights into your mental health status
+                            according to the DASS scale.</p>
+                        <a class="btn btn-primary" th:href="@{/assessment}">Take Assessment</a>
+                    </div>
+                    <div class="reminder">
+                        <h2>Explore Learning Modules</h2>
+                        <p>Check out our newest resources for mental well-being.</p>
+                        <a class="btn btn-primary" th:href="@{/modules}">Explore Modules</a>
+                    </div>
+                    <div class="reminder">
+                        <h2>Schedule an Online Counselling Session</h2>
+                        <p>Schedule an appointment with our licensed mental health experts. Your identity will remain
+                            confidential.</p>
+                        <a class="btn btn-primary" th:href="@{/bookings/new}">Book Session</a>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Consent module (UC008) -->
+        <div th:replace="~{consent-popup :: popup}"></div>
+    </div>
+</body>
+
+</html>

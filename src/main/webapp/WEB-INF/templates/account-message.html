@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- User Management & Risk Detection module -->
+
+<head th:replace="~{fragments :: head(${title})}"></head>
+
+<body>
+    <div class="page guest-page">
+        <header th:replace="~{fragments :: guestNavbar(false)}"></header>
+
+        <main class="register">
+            <h1 class="guest-title">Empower Your Mind with Knowledge</h1>
+
+            <div class="popup account-card">
+                <img th:if="${success}" th:src="@{/images/check-circle.svg}" alt="">
+                <h2 th:text="${title}"></h2>
+                <p class="account-text" th:text="${message}"></p>
+                <a class="btn btn-primary btn-small" th:href="@{/login}" th:text="${buttonText}"></a>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

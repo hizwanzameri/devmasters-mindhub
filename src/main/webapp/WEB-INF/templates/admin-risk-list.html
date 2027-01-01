@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- User Management & Risk Detection module -->
+
+<head th:replace="~{fragments :: head('Risk Monitoring Log')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <div class="layout" th:classappend="${newFlag != null or flagToReview != null} ? 'blurred'">
+            <nav th:replace="~{fragments :: adminSidebar('risks')}"></nav>
+
+            <section class="intro">
+                <img th:src="@{/images/online-learning.png}" width="185" height="185" alt="">
+                <h1>Risk Monitoring Log</h1>
+                <p>Manage system flagged At-Risk users.</p>
+            </section>
+
+            <main>
+                <div class="alert alert-info" th:if="${message}" th:text="${message}" role="status"></div>
+
+                <form class="filters" th:action="@{/admin/risks}" method="get">
+                    <select class="select" name="source" aria-label="Flag source" onchange="this.form.submit()">
+                        <option value="">Flag source</option>
+                        <option th:each="option : ${ {'Chatbot trigger', 'Assessment score'} }" th:value="${option}"
+                            th:text="${option}" th:selected="${option == source}"></option>
+                    </select>
+                    <select class="select" name="status" aria-label="Status" onchange="this.form.submit()">
+                        <option value="">Status</option>
+                        <option th:each="option : ${ {'Pending', 'False Positive', 'Confirmed Risk'} }"
+                            th:value="${option}" th:text="${option}" th:selected="${option == status}"></option>
+                    </select>
+                </form>
+
+                <p class="text-center" th:if="${page.items().isEmpty()}">No flagged students found.</p>
+
+                <div class="item risk" th:each="flag : ${page.items()}">
+                    <h3 th:text="${flag.studentName}"></h3>
+                    <p>Flag Reason:<br>[[${flag.reason}]]</p>
+                    <p class="risk-time" th:text="${flag.formattedTime}"></p>
+                    <a class="btn btn-primary" th:if="${flag.pending}"
+                        th:aria-label="${'Review ' + flag.studentName}"
+                        th:href="@{/admin/risks(source=${source},status=${status},page=${page.number()},reviewId=${flag.id})}">Review</a>
+                    <strong th:unless="${flag.pending}" th:text="${flag.status}"></strong>
+                    <p class="risk-review" th:unless="${flag.pending}">Reviewed by [[${flag.reviewedBy}]]:
+                        [[${flag.justification}]]</p>
+                </div>
+
+                <nav
+                    th:replace="~{fragments :: pagination(${page}, ${'/admin/risks?source=' + #uris.escapeQueryParam(source) + '&status=' + #uris.escapeQueryParam(status) + '&page='})}"></nav>
+            </main>
+        </div>
+
+        <div class="popup delete-popup" th:if="${newFlag != null}" role="dialog" aria-labelledby="newFlagTitle">
+            <h1 id="newFlagTitle">New student flagged for mental health risk.</h1>
+            <div th:replace="~{:: flagDetails(${newFlag})}"></div>
+            <form th:action="@{/admin/risks/skip}" method="post">
+                <input type="hidden" name="id" th:value="${newFlag.id}">
+                <button class="btn btn-small risk-skip" type="submit">Skip</button>
+                <a class="btn btn-primary btn-small" th:href="@{/admin/risks(reviewId=${newFlag.id})}">Review Now</a>
+            </form>
+        </div>
+
+        <div class="popup delete-popup" th:if="${flagToReview != null}" role="dialog" aria-labelledby="reviewTitle">
+            <a class="risk-close" th:href="@{/admin/risks}" aria-label="Close">&times;</a>
+            <h1 id="reviewTitle">Review Flag</h1>
+            <div th:replace="~{:: flagDetails(${flagToReview})}"></div>
+            <form class="risk-form" th:action="@{/admin/risks/review}" th:object="${review}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <textarea class="field" th:field="*{justification}" placeholder="Justification..."
+                    aria-label="Justification" maxlength="500" required></textarea>
+                <p class="account-error" th:if="${#fields.hasErrors('justification')}" th:errors="*{justification}"></p>
+                <select class="select" th:field="*{decision}" aria-label="Decision">
+                    <option value="False Positive">False Positive</option>
+                    <option value="Confirmed Risk">Confirmed Risk</option>
+                </select>
+                <p class="account-error" th:if="${#fields.hasErrors('decision')}" th:errors="*{decision}"></p>
+                <button class="btn btn-primary btn-small" type="submit">Submit Review</button>
+            </form>
+        </div>
+    </div>
+
+    <th:block th:if="false">
+        <div th:fragment="flagDetails(flag)" class="item risk-details">
+            <h3 th:text="${flag.studentName}"></h3>
+            <p>Flag Reason:<br>[[${flag.reason}]]</p>
+            <p th:text="${flag.formattedTime}"></p>
+        </div>
+    </th:block>
+</body>
+
+</html>
