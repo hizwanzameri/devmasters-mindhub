@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+<!-- Shared parts used by every page -->
+
+<head th:fragment="head(title)">
+    <title th:text="${title + ' - MindHub'}">MindHub</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&family=Inter:wght@400;500;600&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500&family=Public+Sans:wght@400;500;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+    <link rel="stylesheet" type="text/css" th:href="@{/resources/css/mindhub.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/resources/css/user-risk.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/resources/css/booking.css}">
+    <link rel="stylesheet" type="text/css" th:href="@{/resources/css/consent-notification.css}">
+</head>
+
+<body>
+    <header th:fragment="navbar" class="navbar-mindhub">
+        <a class="logo" th:href="@{/dashboard}">MindHub
+            <img th:src="@{/images/utm-logo.png}" width="122" height="40" alt="Universiti Teknologi Malaysia">
+        </a>
+        <nav class="navbar-links">
+            <a th:if="${session.userId != null}" th:href="@{/notifications}"
+                th:with="unread=${@notificationService.countUnread(session.userId)}">Notification
+                <span class="badge badge-danger" th:if="${unread > 0}" th:text="${unread}" aria-label="Unread"></span></a>
+            <a th:href="@{/dashboard}">
+                <img class="avatar" th:src="@{/images/user-avatar.png}" width="40" height="40" alt="">
+                <!-- userName is set by LoginController -->
+                <span th:text="${'Welcome, ' + (session.userName ?: 'User')}">Welcome, User</span>
+            </a>
+            <form th:if="${session.role != null}" th:action="@{/logout}" method="post">
+                <button class="logout" type="submit">Logout</button>
+            </form>
+        </nav>
+    </header>
+
+    <!-- Header of the register and login pages -->
+    <header th:fragment="guestNavbar(showLinks)" class="navbar-mindhub">
+        <a class="logo" th:href="@{/login}">MindHub
+            <img th:src="@{/images/utm-logo.png}" width="122" height="40" alt="Universiti Teknologi Malaysia">
+        </a>
+        <nav class="navbar-links" th:if="${showLinks}">
+            <a th:href="@{/login}">Home</a>
+            <a th:href="@{/modules}">Courses</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Links marked # belong to the other modules of the team -->
+    <nav th:fragment="studentSidebar(active)" class="sidebar" aria-label="Student menu">
+        <button type="button" class="icon-button" onclick="history.back()" aria-label="Go back">
+            <img th:src="@{/images/left-chevron.svg}" alt="">
+        </button>
+        <h2>Learning Modules</h2>
+        <a th:href="@{/modules}" th:classappend="${active == 'modules'} ? 'active'">All</a>
+        <h2>Mental Health Assessment</h2>
+        <a th:href="@{/assessment}">Take Assessment</a>
+        <a th:href="@{/results}" th:classappend="${active == 'results'} ? 'active'">Assessment Results</a>
+        <h2>Online Counselling</h2>
+        <a th:href="@{/bookings/new}" th:classappend="${active == 'book'} ? 'active'">Book a Session</a>
+        <a th:href="@{/bookings}" th:classappend="${active == 'bookings'} ? 'active'">Your Bookings</a>
+        <h2>AI Chatbot</h2>
+        <a href="#">Chat with AI Chatbot</a>
+    </nav>
+
+    <nav th:fragment="adminSidebar(active)" class="sidebar" aria-label="Administrator menu">
+        <p>MindHub<br><strong>Administrator</strong></p>
+        <button type="button" class="icon-button" onclick="history.back()" aria-label="Go back">
+            <img th:src="@{/images/left-chevron.svg}" alt="">
+        </button>
+        <h2>Dashboard</h2>
+        <a href="#">Analytics</a>
+        <a href="#">Generate Mental Health Report</a>
+        <h2>Learning Modules</h2>
+        <a th:href="@{/admin/modules}" th:classappend="${active == 'modules'} ? 'active'">Manage Learning Modules</a>
+        <h2>Consent</h2>
+        <a th:href="@{/admin/consents}" th:classappend="${active == 'consents'} ? 'active'">Consent Requests</a>
+        <h2>Risk Monitoring</h2>
+        <a th:href="@{/admin/risks}" th:classappend="${active == 'risks'} ? 'active'">Risk Monitoring Log</a>
+        <h2>Notification Center</h2>
+        <a th:href="@{/admin/notifications}" th:classappend="${active == 'notifications'} ? 'active'">System
+            Notifications</a>
+    </nav>
+
+    <nav th:fragment="professionalSidebar(active)" class="sidebar" aria-label="Professional menu">
+        <p>MindHub for<br><strong>Mental Health Professionals</strong></p>
+        <button type="button" class="icon-button" onclick="history.back()" aria-label="Go back">
+            <img th:src="@{/images/left-chevron.svg}" alt="">
+        </button>
+        <h2>Online Counselling</h2>
+        <a th:href="@{/professional}" th:classappend="${active == 'home'} ? 'active'">Home</a>
+        <a th:href="@{/professional/sessions}" th:classappend="${active == 'sessions'} ? 'active'">Sessions</a>
+        <a th:href="@{/professional/bookings}" th:classappend="${active == 'bookings'} ? 'active'">Manage Bookings</a>
+        <a th:href="@{/professional/reports}" th:classappend="${active == 'reports'} ? 'active'">Session Reports</a>
+    </nav>
+
+    <!-- url ends with "page=" so the page number can be added -->
+    <nav th:fragment="pagination(page, url)" class="pages" aria-label="Pages">
+        <a th:each="number : ${#numbers.sequence(1, page.totalPages())}" th:href="@{${url + number}}"
+            th:text="${number}" th:classappend="${number == page.number()} ? 'active'"></a>
+        <a th:if="${page.number() < page.totalPages()}" th:href="@{${url + (page.number() + 1)}}"
+            aria-label="Next page"><img th:src="@{/images/chevron-right.svg}" alt=""></a>
+    </nav>
+
+    <!-- Video player or picture, with the title and uploader below -->
+    <section th:fragment="viewer(module)">
+        <div class="player" th:if="${module.video}"
+            th:with="poster=${module.imageUploaded} ? @{/modules/image(id=${module.id})} : @{/images/video-poster.png}">
+            <video preload="metadata" playsinline th:src="${module.content}" th:poster="${poster}"></video>
+            <p class="player-caption" th:text="${module.title}"></p>
+            <div class="player-bar">
+                <input type="range" class="player-seek" min="0" max="100" step="0.1" value="0" aria-label="Seek">
+                <button type="button" class="player-play" aria-label="Play or pause">
+                    <img th:src="@{/images/pause.svg}" alt=""></button>
+                <button type="button" class="player-mute" aria-label="Mute or unmute">
+                    <img th:src="@{/images/volume-max.svg}" alt=""></button>
+                <span class="player-time">0:00</span>
+                <button type="button" class="player-speed ml-auto" aria-label="Change playback speed">
+                    <img th:src="@{/images/settings.svg}" alt=""></button>
+                <button type="button" class="player-cc" aria-label="Show or hide caption">
+                    <img th:src="@{/images/cc.svg}" alt=""></button>
+                <button type="button" class="player-expand" aria-label="Full screen">
+                    <img th:src="@{/images/expand.svg}" alt=""></button>
+            </div>
+        </div>
+        <img class="module-picture" th:unless="${module.video}"
+            th:src="${module.imageUploaded} ? @{/modules/image(id=${module.id})} : @{/images/video-poster.png}" alt="">
+
+        <div class="module-title">
+            <h1 th:text="${module.title}"></h1>
+            <strong aria-label="Views"
+                th:text="${module.views >= 1000 ? module.views / 1000 + 'K' : module.views}"></strong>
+        </div>
+        <div class="module-uploader">
+            <img class="avatar" th:src="@{/images/user-avatar.png}" width="40" height="40" alt="">
+            <strong>Admin</strong>
+            <span class="ml-auto"><img th:src="@{/images/thumbs-up.svg}" alt="Likes"> [[${module.likes}]]</span>
+            <span><img th:src="@{/images/thumbs-down.svg}" alt="Dislikes"> [[${module.dislikes}]]</span>
+        </div>
+        <p class="module-text" th:unless="${module.video}" th:text="${module.content}"></p>
+        <script th:if="${module.video}" th:src="@{/resources/js/player.js}"></script>
+    </section>
+</body>
+
+</html>

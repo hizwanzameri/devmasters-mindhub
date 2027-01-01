@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('Self-Assessment Results')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <main class="result">
+            <a class="icon-button" th:href="@{/results}" aria-label="Back to My Assessment Results">
+                <img class="flip" th:src="@{/images/chevron-right.svg}" alt=""></a>
+            <div class="result-header">
+                <div>
+                    <h1>Self-Assessment Results</h1>
+                    <p>Your scores on the Depression, Anxiety, and Stress Scales (DASS) are displayed below. This is a
+                        screening tool and not a medical diagnosis.</p>
+                </div>
+                <strong th:text="${'Evaluation Date: ' + result.formattedDate}"></strong>
+            </div>
+
+            <h2>DASS Scores Overview</h2>
+            <div class="charts">
+                <section class="chart">
+                    <h3>Comparison <img th:src="@{/images/dots-horizontal.svg}" alt=""></h3>
+                    <p class="chart-title">Comparison <small>out of 42</small></p>
+                    <div class="bars-horizontal">
+                        <div th:each="scale : ${result.scales}">
+                            <span th:text="${scale.name()}"></span>
+                            <div class="track">
+                                <div class="bar" th:classappend="${#strings.toLowerCase(scale.name())}"
+                                    th:style="${'width:' + scale.percent() + '%'}"></div>
+                            </div>
+                            <span th:text="${scale.score()}"></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- One chart for each scale, the bar stands on the student's level -->
+                <section class="chart" th:each="scale : ${result.scales}">
+                    <h3>[[${scale.name()}]] <img th:src="@{/images/dots-horizontal.svg}" alt=""></h3>
+                    <p class="chart-title">[[${scale.name()}]]
+                        <small th:class="${#strings.toLowerCase(scale.name())}"
+                            th:text="${scale.score() + '/42 - ' + scale.level()}"></small></p>
+                    <div class="bars-vertical">
+                        <div class="gridline" th:each="line : ${ {100, 80, 60, 40, 20, 0} }"
+                            th:style="${'bottom:' + line + '%'}"><span th:text="${line + '%'}"></span></div>
+                        <div class="column"
+                            th:each="level : ${ {'Normal', 'Mild', 'Moderate', 'Severe', 'Extremely Severe'} }">
+                            <div class="bar" th:if="${level == scale.level()}"
+                                th:classappend="${#strings.toLowerCase(scale.name())}"
+                                th:style="${'height:' + scale.percent() + '%'}"></div>
+                            <span th:text="${level}"></span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

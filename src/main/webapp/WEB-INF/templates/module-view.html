@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('Learning Module')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <main class="module-view">
+            <div class="module-view-links">
+                <a class="icon-button" th:href="@{/modules}" aria-label="Back to Learning Modules">
+                    <img class="flip" th:src="@{/images/chevron-right.svg}" alt=""></a>
+                <a class="quiz-link" th:href="@{/modules/quiz(id=${module.id})}">Reflect &amp; Quiz</a>
+            </div>
+            <section th:replace="~{fragments :: viewer(${module})}"></section>
+        </main>
+    </div>
+</body>
+
+</html>

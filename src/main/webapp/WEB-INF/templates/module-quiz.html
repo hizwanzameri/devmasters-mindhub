@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('Reflect and Quiz')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <main class="module-quiz">
+            <div>
+                <a class="icon-button" th:href="@{/modules}" aria-label="Back to Learning Modules">
+                    <img class="flip" th:src="@{/images/chevron-right.svg}" alt=""></a>
+                <section th:replace="~{fragments :: viewer(${module})}"></section>
+            </div>
+
+            <section class="reflections">
+                <h2>Reflect &amp; Quiz on Mental Health Awareness</h2>
+                <details th:each="reflection, row : ${reflections}" th:open="${row.first}">
+                    <summary>
+                        <span th:text="${reflection.question()}"></span>
+                        <img class="when-closed" th:src="@{/images/chevron-down.svg}" alt="">
+                        <img class="when-open" th:src="@{/images/chevron-up.svg}" alt="">
+                    </summary>
+                    <p th:text="${reflection.answer()}"></p>
+                </details>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>

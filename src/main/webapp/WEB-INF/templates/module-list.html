@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('Learning Modules')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <div class="layout">
+            <nav th:replace="~{fragments :: studentSidebar('modules')}"></nav>
+
+            <section class="intro">
+                <img th:src="@{/images/online-learning.png}" width="185" height="185" alt="">
+                <h1>Learning Modules</h1>
+                <p>Explore mental health resources provided by the faculty.</p>
+
+                <div class="reminder" th:if="${session.results == null}">
+                    <h2>Take a Mental Health Assessment</h2>
+                    <p>You haven't taken an assessment in a while. Take a minute to complete the assessment.</p>
+                    <a class="btn btn-primary" th:href="@{/assessment}">Take Assessment</a>
+                </div>
+            </section>
+
+            <main>
+                <div class="empty" th:if="${page.items().isEmpty()}">
+                    <img th:src="@{/images/machine-learning.png}" width="219" height="219" alt="">
+                    <h2>No modules available</h2>
+                    <p>No modules available yet. Please check back later.</p>
+                </div>
+
+                <th:block th:unless="${page.items().isEmpty()}">
+                    <div class="item" th:each="module : ${page.items()}">
+                        <h3 th:text="${module.title}"></h3>
+                        <p th:text="${module.description}"></p>
+                        <a class="btn btn-primary" th:href="@{/modules/view(id=${module.id})}"
+                            th:aria-label="${'Access Resource: ' + module.title}">Access Resource</a>
+                    </div>
+                    <nav th:replace="~{fragments :: pagination(${page}, '/modules?page=')}"></nav>
+                </th:block>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

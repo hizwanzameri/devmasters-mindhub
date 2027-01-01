@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('Self-Assessment')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <main class="assessment-intro">
+            <form th:action="@{/assessment}" th:object="${consent}" method="post">
+                <h1>Self-Assessment Process</h1>
+                <p>Begin your journey to better mental health with our self-assessment tool. Answer a few questions to
+                    get personalized insights.</p>
+                <p class="text-muted" th:if="${session.answers != null}">
+                    You have an unfinished assessment. You can continue from where you stopped.</p>
+
+                <label class="terms">
+                    <input type="checkbox" th:field="*{agreed}" required> I agree to the terms
+                </label>
+                <p class="text-danger" th:if="${#fields.hasErrors('agreed')}" th:errors="*{agreed}"></p>
+
+                <button class="btn btn-primary btn-wide" type="submit"
+                    th:text="${session.answers != null} ? 'Continue Assessment' : 'Start Assessment'"></button>
+            </form>
+            <img th:src="@{/images/being-at-peace.png}" width="400" height="400" alt="">
+        </main>
+    </div>
+</body>
+
+</html>

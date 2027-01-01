@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('Module Form')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <div class="layout">
+            <nav th:replace="~{fragments :: adminSidebar('modules')}"></nav>
+
+            <section class="intro">
+                <img th:src="@{/images/online-learning.png}" width="185" height="185" alt="">
+                <h1 th:text="${module.id == 0} ? 'Add New Module' : 'Edit Module'"></h1>
+            </section>
+
+            <main>
+                <form class="module-form" th:action="@{/admin/modules/form}" th:object="${module}" method="post"
+                    enctype="multipart/form-data">
+                    <input type="hidden" th:field="*{id}">
+
+                    <input class="field" type="text" th:field="*{title}" placeholder="Title..." aria-label="Title"
+                        maxlength="100" required>
+                    <p class="text-danger" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+
+                    <textarea class="field" th:field="*{description}" placeholder="Description..."
+                        aria-label="Description" maxlength="300" required></textarea>
+                    <p class="text-danger" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+
+                    <div class="box">
+                        <select class="select" th:field="*{category}" aria-label="Category" required>
+                            <option value="">Category</option>
+                            <option value="Video">Video</option>
+                            <option value="Quiz">Quiz</option>
+                            <option value="Article">Article</option>
+                            <option value="Comic">Comic</option>
+                        </select>
+                        <p class="text-danger" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></p>
+
+                        <textarea class="field" th:field="*{content}" aria-label="Content"
+                            placeholder="Content... (video link for the Video category)" required></textarea>
+                        <p class="text-danger" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></p>
+                    </div>
+
+                    <label class="box upload">
+                        <img th:if="${module.id != 0 and module.imageUploaded}"
+                            th:src="@{/modules/image(id=${module.id})}" height="82" alt="Current image">
+                        <img th:unless="${module.id != 0 and module.imageUploaded}"
+                            th:src="@{/images/upload-image.svg}" alt="">
+                        <span>Upload Image</span>
+                        <input type="file" name="imageFile" accept="image/png,image/jpeg"
+                            onchange="this.previousElementSibling.textContent = this.files.length ? this.files[0].name : 'Upload Image'">
+                    </label>
+                    <p class="text-danger" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></p>
+
+                    <select class="select" th:field="*{status}" aria-label="Status" required>
+                        <option value="">Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Hidden">Hidden</option>
+                    </select>
+                    <p class="text-danger" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></p>
+
+                    <div class="form-buttons">
+                        <a class="btn btn-link" th:href="@{/admin/modules}">Cancel</a>
+                        <button class="btn btn-primary" type="submit"
+                            th:text="${module.id == 0} ? 'Add Module' : 'Save Changes'"></button>
+                    </div>
+                </form>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

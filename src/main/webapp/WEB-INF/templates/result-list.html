@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('Assessment Results')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <div class="layout">
+            <nav th:replace="~{fragments :: studentSidebar('results')}"></nav>
+
+            <section class="intro">
+                <img th:src="@{/images/assessment-results.png}" width="185" height="185" alt="">
+                <h1>My Assessment Results</h1>
+                <p>Check your results following the mental health evaluation.</p>
+            </section>
+
+            <main>
+                <div class="empty" th:if="${page.items().isEmpty()}">
+                    <img th:src="@{/images/machine-learning.png}" width="219" height="219" alt="">
+                    <h2>No self-assessment results available</h2>
+                    <p>Take an assessment first.</p>
+                    <a class="btn btn-primary" th:href="@{/assessment}">Take Assessment</a>
+                </div>
+
+                <th:block th:unless="${page.items().isEmpty()}">
+                    <div class="item" th:each="result : ${page.items()}">
+                        <h3 th:text="${'Evaluation Date: ' + result.formattedDate}"></h3>
+                        <p>Check your DASS results here.</p>
+                        <a class="btn btn-primary" th:href="@{/results/view(id=${result.id})}">See Your Results</a>
+                    </div>
+                    <nav th:replace="~{fragments :: pagination(${page}, '/results?page=')}"></nav>
+                </th:block>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>

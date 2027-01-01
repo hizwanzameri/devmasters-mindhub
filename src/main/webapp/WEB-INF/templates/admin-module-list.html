@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('Manage Learning Modules')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <div class="layout" th:classappend="${moduleToDelete != null} ? 'blurred'">
+            <nav th:replace="~{fragments :: adminSidebar('modules')}"></nav>
+
+            <section class="intro">
+                <img th:src="@{/images/online-learning.png}" width="185" height="185" alt="">
+                <h1>Learning Modules</h1>
+                <p>Manage mental health resources.</p>
+            </section>
+
+            <main>
+                <div class="alert alert-info" th:if="${message}" th:text="${message}" role="status"></div>
+
+                <form class="filters" th:action="@{/admin/modules}" method="get">
+                    <select class="select" name="category" aria-label="Category" onchange="this.form.submit()">
+                        <option value="">Category</option>
+                        <option th:each="option : ${ {'Video', 'Quiz', 'Article', 'Comic'} }" th:value="${option}"
+                            th:text="${option}" th:selected="${option == category}"></option>
+                    </select>
+                    <select class="select" name="status" aria-label="Status" onchange="this.form.submit()">
+                        <option value="">Status</option>
+                        <option th:each="option : ${ {'Active', 'Hidden'} }" th:value="${option}"
+                            th:text="${option}" th:selected="${option == status}"></option>
+                    </select>
+                    <a class="btn btn-primary ml-auto" th:href="@{/admin/modules/form}">Add Module</a>
+                </form>
+
+                <p class="text-center" th:if="${page.items().isEmpty()}">No modules found.</p>
+
+                <div class="item item-admin" th:each="module : ${page.items()}">
+                    <h3 th:text="${module.title}"></h3>
+                    <p>Category: [[${module.category}]]<br>Status: [[${module.status}]]</p>
+                    <div class="item-buttons">
+                        <a class="btn btn-danger" th:aria-label="${'Delete ' + module.title}"
+                            th:href="@{/admin/modules(category=${category},status=${status},page=${page.number()},deleteId=${module.id})}">Delete</a>
+                        <a class="btn btn-primary" th:aria-label="${'Edit ' + module.title}"
+                            th:href="@{/admin/modules/form(id=${module.id})}">Edit</a>
+                    </div>
+                </div>
+
+                <nav
+                    th:replace="~{fragments :: pagination(${page}, ${'/admin/modules?category=' + category + '&status=' + status + '&page='})}"></nav>
+            </main>
+        </div>
+
+        <div class="popup delete-popup" th:if="${moduleToDelete != null}" role="dialog" aria-labelledby="deleteTitle">
+            <h1 id="deleteTitle">Delete Module?</h1>
+            <p>Are you sure you want to delete this module?<br><strong th:text="${moduleToDelete.title}"></strong></p>
+            <form th:action="@{/admin/modules/delete}" method="post">
+                <input type="hidden" name="id" th:value="${moduleToDelete.id}">
+                <a class="btn btn-primary btn-small"
+                    th:href="@{/admin/modules(category=${category},status=${status},page=${page.number()})}">Cancel</a>
+                <button class="btn btn-danger btn-small" type="submit">Yes, Delete</button>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

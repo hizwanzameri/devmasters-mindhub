@@ -1,0 +1,21 @@
+Stress|I found it hard to wind down
+Anxiety|I was aware of dryness of my mouth
+Depression|I couldn't seem to experience any positive feeling at all
+Anxiety|I experienced breathing difficulty (e.g. excessively rapid breathing, breathlessness in the absence of physical exertion)
+Depression|I found it difficult to work up the initiative to do things
+Stress|I tended to over-react to situations
+Anxiety|I experienced trembling (e.g. in the hands)
+Stress|I felt that I was using a lot of nervous energy
+Anxiety|I was worried about situations in which I might panic and make a fool of myself
+Depression|I felt that I had nothing to look forward to
+Stress|I found myself getting agitated
+Stress|I found it difficult to relax
+Depression|I felt down-hearted and blue
+Stress|I was intolerant of anything that kept me from getting on with what I was doing
+Anxiety|I felt I was close to panic
+Depression|I was unable to become enthusiastic about anything
+Depression|I felt I wasn't worth much as a person
+Stress|I felt that I was rather touchy
+Anxiety|I was aware of the action of my heart in the absence of physical exertion (e.g. sense of heart rate increase, heart missing a beat)
+Anxiety|I felt scared without any good reason
+Depression|I felt that life was meaningless

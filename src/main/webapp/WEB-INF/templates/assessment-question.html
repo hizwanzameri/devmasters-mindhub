@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- Muhammad Hizwan Bin Zameri - SX211682ECJHF03 -->
+
+<head th:replace="~{fragments :: head('DASS Questionnaire')}"></head>
+
+<body>
+    <div class="page">
+        <header th:replace="~{fragments :: navbar}"></header>
+
+        <main class="question"
+            th:with="total=${session.questions.size()}, question=${session.questions.get(answer.number - 1)}">
+            <div class="question-progress">
+                <span th:text="${'Question ' + answer.number + '/' + total}"></span>
+                <progress th:value="${answer.number}" th:max="${total}" aria-label="Progress"></progress>
+            </div>
+
+            <form th:action="@{/assessment/question}" th:object="${answer}" method="post">
+                <input type="hidden" th:field="*{number}">
+                <p class="text-danger" th:if="${skipped}">Answer the questions you skipped to finish the assessment.</p>
+
+                <h1 th:text="${question.text()}"></h1>
+                <p>How often did this apply to you over the past week?</p>
+
+                <div class="options">
+                    <label th:each="option, row : ${ {'Never', 'Sometimes', 'Often', 'Almost Always'} }">
+                        <input type="radio" name="score" th:value="${row.index}" required>
+                        <span th:text="${option}"></span>
+                    </label>
+                </div>
+                <p class="text-danger" th:if="${#fields.hasErrors('score')}" th:errors="*{score}"></p>
+
+                <button class="btn btn-primary btn-wide" type="submit">Continue</button>
+                <a class="skip" th:href="@{/assessment/question(after=${answer.number})}">Skip</a>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>
