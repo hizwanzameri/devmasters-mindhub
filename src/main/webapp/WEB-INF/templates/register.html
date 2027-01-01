@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<!-- User Management & Risk Detection module -->
+
+<head th:replace="~{fragments :: head('Register')}"></head>
+
+<body>
+    <div class="page guest-page">
+        <header th:replace="~{fragments :: guestNavbar(false)}"></header>
+
+        <main class="register">
+            <h1 class="guest-title">Empower Your Mind with Knowledge</h1>
+
+            <form class="popup account-card" th:action="@{/register}" th:object="${registration}" method="post">
+                <h2>Register</h2>
+
+                <div class="account-field">
+                    <label for="name">Full Name</label>
+                    <input type="text" th:field="*{name}" th:errorclass="invalid" placeholder="Enter your full name"
+                        autocomplete="name" maxlength="100" required>
+                    <p class="account-error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+                </div>
+
+                <!-- The hint shows while typing, the error shows after submitting -->
+                <div class="account-field">
+                    <label for="email">Email</label>
+                    <input type="email" th:field="*{email}" th:errorclass="invalid" placeholder="Enter your email"
+                        th:pattern="${T(com.example.mindhub.model.Registration).EMAIL_PATTERN}" autocomplete="email"
+                        maxlength="100" required>
+                    <p class="account-error account-hint" th:unless="${#fields.hasErrors('email')}">Invalid Email Format</p>
+                    <p class="account-error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></p>
+                </div>
+
+                <div class="account-field">
+                    <label for="password">Password</label>
+                    <input type="password" th:field="*{password}" th:errorclass="invalid"
+                        placeholder="Enter your password"
+                        th:pattern="${T(com.example.mindhub.model.Registration).PASSWORD_PATTERN}"
+                        title="At least 8 characters with a letter and a number" autocomplete="new-password" required>
+                    <p class="account-error account-hint" th:unless="${#fields.hasErrors('password')}">Invalid Password
+                        Format. Use at least 8 characters with a letter and a number.</p>
+                    <p class="account-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></p>
+                </div>
+
+                <button class="btn btn-primary btn-small" type="submit">Register</button>
+            </form>
+        </main>
+    </div>
+</body>
+
+</html>
